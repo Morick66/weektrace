@@ -73,7 +73,15 @@ jobs:
 
             Local-first work journal, period tasks, and weekly/monthly summaries.
             Built as a vibe coding project with OpenAI Codex.
+
+            ## Downloads
+
+            - **Windows:** choose the `.exe` installer.
+            - **macOS (Apple Silicon):** choose the `aarch64.dmg` package.
+            - **macOS (Intel):** choose the `x86_64.dmg` package.
+            - **Linux:** choose `.AppImage`, `.deb`, or `.rpm` for your distribution.
           releaseDraft: false
           prerelease: false
           generateReleaseNotes: true
+          releaseAssetNamePattern: WeekTrace-v[version]-[platform]-[arch][setup][ext]
           args: ${{ matrix.args }}

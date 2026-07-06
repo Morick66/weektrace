@@ -21,7 +21,18 @@ WeekTrace（周迹）是一款本地优先的工作日志与周期总结桌面�
 
 ## Download
 
-前往 [GitHub Releases](https://github.com/Morick66/weektrace/releases) 下载最新版本。每个版本由 GitHub Actions 自动构建 macOS、Windows 和 Linux 安装包。
+前往 [GitHub Releases](https://github.com/Morick66/weektrace/releases) 下载最新版本：
+
+| 系统 | 处理器/发行版 | 下载文件 |
+| --- | --- | --- |
+| Windows | x64 | `.exe` 安装程序 |
+| macOS | Apple Silicon（M1/M2/M3/M4） | `aarch64.dmg` |
+| macOS | Intel | `x86_64.dmg` |
+| Linux | 通用 | `.AppImage` |
+| Linux | Debian / Ubuntu | `.deb` |
+| Linux | Fedora / RHEL | `.rpm` |
+
+每个版本均由 GitHub Actions 自动构建，附件名称会明确包含平台和架构，例如 `WeekTrace-v0.1.0-windows-x86_64-setup.exe`。
 
 > 当前构建未使用 Apple Developer 或 Windows 代码签名证书。首次打开时，操作系统可能要求额外确认。
 
