@@ -32,7 +32,7 @@ WeekTrace（周迹）是一款本地优先的工作日志与周期总结桌面�
 | Linux | Debian / Ubuntu | `.deb` |
 | Linux | Fedora / RHEL | `.rpm` |
 
-每个版本均由 GitHub Actions 自动构建，附件名称会明确包含平台和架构，例如 `WeekTrace-v0.1.0-windows-x86_64-setup.exe`。
+每个版本均由 GitHub Actions 自动构建，附件名称会明确包含平台和架构，例如 `WeekTrace-v0.1.1-windows-x86_64-setup.exe`。
 
 > 当前构建未使用 Apple Developer 或 Windows 代码签名证书。首次打开时，操作系统可能要求额外确认。
 
@@ -79,8 +79,8 @@ npm run tauri build
 The workflow in [`.github/workflows/release.yml`](.github/workflows/release.yml) runs when a tag matching `v*` is pushed. Keep the versions in `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json` aligned before creating a new tag.
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 ## Tech stack
