@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronDown, Clock3, History, Layers3, ListChecks, Menu, Search, Settings, X } from "lucide-react";
+import { CalendarDays, ChevronDown, Clock3, History, Layers3, ListChecks, Menu, Search, Settings } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useRepositoryStore } from "@/store/useRepositoryStore";
@@ -40,11 +40,6 @@ export function AppShell() {
     <div className="app-shell">
       <WindowDragRegion />
       <aside className={cn("sidebar", mobileOpen && "sidebar--open")}>
-        <div className="brand-row">
-          <img src="/app-icon.png" alt="周迹" className="brand-logo" />
-          <strong>周迹</strong>
-          <button className="icon-button sidebar-close" aria-label="关闭导航" onClick={() => setMobileOpen(false)}><X /></button>
-        </div>
         <form className="sidebar-search" onSubmit={submitSearch}>
           <Search /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索记录" aria-label="搜索记录内容" /><kbd>⌘K</kbd>
         </form>
