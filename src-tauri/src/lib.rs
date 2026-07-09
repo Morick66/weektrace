@@ -17,8 +17,11 @@ fn write_atomic(path: &Path, data: &Value) -> Result<(), String> {
 #[tauri::command]
 fn initialize_repository(path: String, name: String) -> Result<Value, String> {
     let root = Path::new(&path);
-    if !root.exists() || !root.is_dir() {
+    if root.exists() && !root.is_dir() {
         return Err("请选择一个有效文件夹".into());
+    }
+    if !root.exists() {
+        fs::create_dir_all(root).map_err(|error| error.to_string())?;
     }
     let target = data_path(&path);
     if target.exists() {
@@ -31,9 +34,20 @@ fn initialize_repository(path: String, name: String) -> Result<Value, String> {
         "records": [],
         "tasks": [],
         "summaries": [],
-        "types": ["仿真计算", "模型修改", "问题排查", "结果输出", "沟通支持", "方法沉淀", "资料学习", "会议讨论", "其他"],
-        "tags": ["问题记录", "重要结论", "可沉淀", "待跟进"],
-        "projects": []
+        "types": ["执行推进", "问题处理", "沟通协作", "资料学习", "结果输出", "方法沉淀", "其他"],
+        "tags": ["重要结论", "待跟进", "问题记录", "可沉淀"],
+        "projects": [],
+        "preferences": {
+            "accentColor": "blue",
+            "themeMode": "system",
+            "recordTimeMode": "time",
+            "recordCardDensity": "comfortable",
+            "defaultAdvancedFields": false,
+            "shortcutSuggestions": true,
+            "showQuickTypes": true,
+            "showLinkedTasks": true,
+            "confirmBeforeDelete": true
+        }
     });
     write_atomic(&target, &data)?;
     Ok(data)
@@ -75,7 +89,6 @@ mod tests {
     #[test]
     fn repository_round_trip_preserves_data() {
         let root = std::env::temp_dir().join(format!("zhouji-test-{}", uuid::Uuid::new_v4()));
-        fs::create_dir_all(&root).unwrap();
         let path = root.to_string_lossy().to_string();
         let mut data = initialize_repository(path.clone(), "测试仓库".into()).unwrap();
         data["records"] = json!([{ "id": "record-1", "content": "一条工作记录" }]);

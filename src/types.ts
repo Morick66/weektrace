@@ -1,5 +1,22 @@
 export type TaskStatus = "not_started" | "in_progress" | "completed";
 export type PeriodType = "week" | "month";
+export type TaskPeriodType = PeriodType | "other";
+export type AccentColor = "blue" | "green" | "orange" | "purple" | "slate";
+export type ThemeMode = "light" | "dark" | "system";
+export type RecordTimeMode = "time" | "none";
+export type RecordCardDensity = "comfortable" | "compact";
+
+export interface AppPreferences {
+  accentColor: AccentColor;
+  themeMode: ThemeMode;
+  recordTimeMode: RecordTimeMode;
+  recordCardDensity: RecordCardDensity;
+  defaultAdvancedFields: boolean;
+  shortcutSuggestions: boolean;
+  showQuickTypes: boolean;
+  showLinkedTasks: boolean;
+  confirmBeforeDelete: boolean;
+}
 
 export interface WorkRecord {
   id: string;
@@ -16,7 +33,7 @@ export interface WorkRecord {
 
 export interface PeriodTask {
   id: string;
-  periodType: PeriodType;
+  periodType: TaskPeriodType;
   periodKey: string;
   content: string;
   status: TaskStatus;
@@ -47,6 +64,7 @@ export interface RepositoryData {
   types: string[];
   tags: string[];
   projects: string[];
+  preferences: AppPreferences;
 }
 
 export interface RecentRepository { name: string; path: string }

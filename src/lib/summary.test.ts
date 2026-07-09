@@ -3,21 +3,21 @@ import { generateSummary, parseSummary, summaryToMarkdown, summaryToPlainText } 
 import type { PeriodTask, WorkRecord } from "@/types";
 
 const record: WorkRecord = {
-  id: "record-1", date: "2026-07-06", time: "09:30", type: "问题排查", project: "Adams", tags: [],
-  content: "排查接触力峰值异常。", linkedTaskIds: ["task-1"], createdAt: "2026-07-06T09:30:00+08:00", updatedAt: "2026-07-06T09:30:00+08:00",
+  id: "record-1", date: "2026-07-06", time: "09:30", type: "问题处理", project: "重点项目", tags: [],
+  content: "处理流程异常。", linkedTaskIds: ["task-1"], createdAt: "2026-07-06T09:30:00+08:00", updatedAt: "2026-07-06T09:30:00+08:00",
 };
 const task: PeriodTask = {
-  id: "task-1", periodType: "week", periodKey: "2026-W28", content: "完成参数复算", status: "completed", note: "来自 OA", order: 0,
+  id: "task-1", periodType: "week", periodKey: "2026-W28", content: "完成方案整理", status: "completed", note: "周期计划", order: 0,
   createdAt: "2026-07-06T09:00:00+08:00", updatedAt: "2026-07-06T09:00:00+08:00",
 };
 
 describe("generateSummary", () => {
-  it("按工作类型归类记录并体现任务完成状态", () => {
+  it("按统计口径列出工作内容并体现任务完成状态", () => {
     const output = generateSummary("week", "2026-W28", [record], [task]);
     expect(output).toContain("2026 年第 28 周工作总结");
-    expect(output).toContain("[已完成] 完成参数复算");
-    expect(output).toContain("问题排查与结果复核");
-    expect(output).toContain("排查接触力峰值异常。");
+    expect(output).toContain("[已完成] 完成方案整理");
+    expect(output).toContain("工作内容");
+    expect(output).toContain("[问题处理] 处理流程异常。（重点项目）");
     expect(output).toContain("本周期任务均已完成");
   });
 
@@ -25,8 +25,8 @@ describe("generateSummary", () => {
     const plain = generateSummary("week", "2026-W28", [record], [task]);
     const markdown = summaryToMarkdown(plain);
     expect(markdown).toContain("# 2026 年第 28 周工作总结");
-    expect(markdown).toContain("- [x] 完成参数复算");
-    expect(markdown).toContain("## 问题排查与结果复核");
+    expect(markdown).toContain("- [x] 完成方案整理");
+    expect(markdown).toContain("## 工作内容");
     expect(summaryToPlainText(markdown)).toBe(plain);
   });
 
@@ -34,7 +34,7 @@ describe("generateSummary", () => {
     const parsed = parseSummary(generateSummary("week", "2026-W28", [record], [task]));
     expect(parsed.title).toBe("2026 年第 28 周工作总结");
     expect(parsed.sections[0].heading).toBe("任务完成情况");
-    expect(parsed.sections[0].blocks[0]).toEqual({ kind: "done", text: "完成参数复算" });
-    expect(parsed.sections.some((section) => section.heading === "问题排查与结果复核")).toBe(true);
+    expect(parsed.sections[0].blocks[0]).toEqual({ kind: "done", text: "完成方案整理" });
+    expect(parsed.sections.some((section) => section.heading === "工作内容")).toBe(true);
   });
 });

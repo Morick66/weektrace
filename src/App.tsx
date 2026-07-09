@@ -7,6 +7,7 @@ import { PeriodPage } from "@/pages/PeriodPage";
 import { RepositoryPage } from "@/pages/RepositoryPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { OrganizationPage } from "@/pages/OrganizationPage";
+import { TasksPage } from "@/pages/TasksPage";
 import { TodayPage } from "@/pages/TodayPage";
 
 function RequireRepository() {
@@ -31,5 +32,5 @@ export function App() {
     void openRepository(path).catch(() => undefined);
   }, [data, openRepository, restorePath, skipAutoOpen]);
   if (!data && (isLoading || (restorePath && !attempted.current))) return <div className="repository-loading"><img src="/app-icon.png" alt="" /><strong>正在打开上次的仓库…</strong></div>;
-  return <Routes><Route path="/" element={data ? <Navigate to="/today" replace /> : <RepositoryPage />} /><Route element={<RequireRepository />}><Route path="/today" element={<TodayPage />} /><Route path="/week" element={<PeriodPage type="week" />} /><Route path="/month" element={<PeriodPage type="month" />} /><Route path="/summaries" element={<Navigate to="/week" replace />} /><Route path="/history" element={<HistoryPage />} /><Route path="/organization" element={<OrganizationPage />} /><Route path="/projects" element={<Navigate to="/organization?tab=projects" replace />} /><Route path="/types" element={<Navigate to="/organization?tab=types" replace />} /><Route path="/tags" element={<Navigate to="/organization?tab=tags" replace />} /><Route path="/settings" element={<SettingsPage />} /></Route><Route path="*" element={<Navigate to={data ? "/today" : "/"} replace />} /></Routes>;
+  return <Routes><Route path="/" element={data ? <Navigate to="/today" replace /> : <RepositoryPage />} /><Route element={<RequireRepository />}><Route path="/today" element={<TodayPage />} /><Route path="/week" element={<PeriodPage type="week" />} /><Route path="/month" element={<PeriodPage type="month" />} /><Route path="/tasks" element={<TasksPage />} /><Route path="/summaries" element={<Navigate to="/week" replace />} /><Route path="/history" element={<HistoryPage />} /><Route path="/organization" element={<OrganizationPage />} /><Route path="/projects" element={<Navigate to="/organization?tab=projects" replace />} /><Route path="/types" element={<Navigate to="/organization?tab=types" replace />} /><Route path="/tags" element={<Navigate to="/organization?tab=tags" replace />} /><Route path="/settings" element={<SettingsPage />} /></Route><Route path="*" element={<Navigate to={data ? "/today" : "/"} replace />} /></Routes>;
 }

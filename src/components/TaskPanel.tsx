@@ -24,7 +24,7 @@ export function TaskPanel({ type, compact = false, value }: { type: PeriodType; 
     event.preventDefault();
     if (!content.trim()) return;
     const now = new Date().toISOString();
-    addTask({ id: crypto.randomUUID(), periodType: type, periodKey, content: content.trim(), status: "not_started", note: "来自公司 OA", order: tasks.length, createdAt: now, updatedAt: now });
+    addTask({ id: crypto.randomUUID(), periodType: type, periodKey, content: content.trim(), status: "not_started", note: "手动添加", order: tasks.length, createdAt: now, updatedAt: now });
     setContent(""); setAdding(false);
   }
 
@@ -44,11 +44,11 @@ export function TaskPanel({ type, compact = false, value }: { type: PeriodType; 
             <div><p className={task.status === "completed" ? "task-done" : ""}>{task.content}</p><small>{task.note || format(new Date(task.updatedAt), "MM-dd HH:mm")}</small></div>
             <button className="icon-button task-more" aria-label="删除任务" onClick={() => window.confirm("确定删除这项任务吗？") && deleteTask(task.id)}><Trash2 /></button>
           </article>
-        )) : <div className="task-empty"><MoreHorizontal /><span>还没有任务，从 OA 抄录后就会一直在这里提醒你。</span></div>}
+        )) : <div className="task-empty"><MoreHorizontal /><span>还没有任务，可以从右上角添加当前周期要关注的事项。</span></div>}
       </div>
-      <Modal open={adding} title={`添加${label}`} description={`将公司 OA 中的${label}记录到当前仓库`} onClose={() => setAdding(false)}>
+      <Modal open={adding} title={`添加${label}`} description={`将当前周期的${label}记录到当前仓库`} onClose={() => setAdding(false)}>
         <form className="modal-form" onSubmit={submit}>
-          <label>任务内容<Input autoFocus value={content} onChange={(event) => setContent(event.target.value)} placeholder="例如：完成 XX 机构动力学模型复算" /></label>
+          <label>任务内容<Input autoFocus value={content} onChange={(event) => setContent(event.target.value)} placeholder="例如：完成本周重点工作" /></label>
           <div className="modal-actions"><Button type="button" variant="ghost" onClick={() => setAdding(false)}>取消</Button><Button type="submit">保存任务</Button></div>
         </form>
       </Modal>

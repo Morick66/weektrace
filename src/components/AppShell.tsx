@@ -1,5 +1,5 @@
-import { CalendarDays, ChevronDown, Clock3, History, Layers3, Menu, Search, Settings, X } from "lucide-react";
-import { useState } from "react";
+import { CalendarDays, ChevronDown, Clock3, History, Layers3, ListChecks, Menu, Search, Settings, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useRepositoryStore } from "@/store/useRepositoryStore";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ const navItems = [
   { to: "/today", label: "今日记录", icon: CalendarDays },
   { to: "/week", label: "本周视图", icon: Clock3 },
   { to: "/month", label: "本月视图", icon: CalendarDays },
+  { to: "/tasks", label: "任务记录", icon: ListChecks },
   { to: "/history", label: "历史记录", icon: History },
   { to: "/organization", label: "组织管理", icon: Layers3 },
   { to: "/settings", label: "设置", icon: Settings },
@@ -20,6 +21,15 @@ export function AppShell() {
   const data = useRepositoryStore((state) => state.data)!;
   const closeRepository = useRepositoryStore((state) => state.closeRepository);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.documentElement.dataset.accent = data.preferences.accentColor;
+  }, [data.preferences.accentColor]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = data.preferences.themeMode;
+    document.documentElement.style.colorScheme = data.preferences.themeMode === "dark" ? "dark" : data.preferences.themeMode === "light" ? "light" : "light dark";
+  }, [data.preferences.themeMode]);
 
   function submitSearch(event: React.FormEvent) {
     event.preventDefault();

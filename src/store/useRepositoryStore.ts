@@ -32,7 +32,7 @@ interface StoreState {
   deleteWorkType: (name: string) => boolean;
   moveWorkType: (name: string, direction: -1 | 1) => void;
   saveSummary: (summary: Summary) => void;
-  updateSettings: (patch: Partial<Pick<RepositoryData, "name" | "types" | "tags" | "projects">>) => void;
+  updateSettings: (patch: Partial<Pick<RepositoryData, "name" | "types" | "tags" | "projects" | "preferences">>) => void;
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;

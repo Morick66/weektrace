@@ -6,9 +6,9 @@ const record = (type: string, id: string): WorkRecord => ({ id, type, date: "202
 
 describe("frequentWorkTypes", () => {
   it("按使用次数选出前 4 个，同次数保持管理顺序", () => {
-    const types = ["仿真计算", "模型修改", "问题排查", "结果输出", "沟通支持"];
-    const records = [record("沟通支持", "1"), record("沟通支持", "2"), record("问题排查", "3")];
-    expect(frequentWorkTypes(types, records)).toEqual(["沟通支持", "问题排查", "仿真计算", "模型修改"]);
+    const types = ["执行推进", "问题处理", "沟通协作", "结果输出", "资料学习"];
+    const genericRecords = [record("沟通协作", "1"), record("沟通协作", "2"), record("问题处理", "3")];
+    expect(frequentWorkTypes(types, genericRecords)).toEqual(["沟通协作", "问题处理", "执行推进", "结果输出"]);
   });
   it("无记录时显示前 4 个", () => expect(frequentWorkTypes(["A", "B", "C", "D", "E"], [])).toEqual(["A", "B", "C", "D"]));
 });
