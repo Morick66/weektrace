@@ -83,5 +83,5 @@ jobs:
           releaseDraft: false
           prerelease: false
           generateReleaseNotes: true
-          releaseAssetNamePattern: WeekTrace-v[version]-[platform]-[arch][setup][ext]
+          assetNamePattern: WeekTrace-v[version]-[platform]-[arch][setup][ext]
           args: ${{ matrix.args }}
