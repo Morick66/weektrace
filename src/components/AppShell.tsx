@@ -20,6 +20,8 @@ export function AppShell() {
   const [search, setSearch] = useState("");
   const data = useRepositoryStore((state) => state.data)!;
   const closeRepository = useRepositoryStore((state) => state.closeRepository);
+  const saveError = useRepositoryStore((state) => state.saveError);
+  const clearSaveError = useRepositoryStore((state) => state.clearSaveError);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -51,7 +53,7 @@ export function AppShell() {
           ))}
         </nav>
         <div className="sidebar-foot">
-          <button className="repository-switcher repository-switcher--bottom" onClick={() => { closeRepository(); navigate("/"); }}>
+          <button className="repository-switcher repository-switcher--bottom" onClick={async () => { await closeRepository(); if (!useRepositoryStore.getState().data) navigate("/"); }}>
             <span><small>当前仓库</small><strong>{data.name}</strong><em title={useRepositoryStore.getState().repositoryPath ?? ""}>{useRepositoryStore.getState().repositoryPath}</em></span><ChevronDown />
           </button>
         </div>
@@ -61,6 +63,7 @@ export function AppShell() {
         <main className="page-container"><Outlet /></main>
       </div>
       {mobileOpen ? <button className="sidebar-scrim" aria-label="关闭导航" onClick={() => setMobileOpen(false)} /> : null}
+      {saveError ? <div className="save-error" role="alert"><span>保存失败：{saveError}</span><button type="button" onClick={clearSaveError}>关闭</button></div> : null}
     </div>
   );
 }

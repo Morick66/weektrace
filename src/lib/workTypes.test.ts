@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { frequentWorkTypes } from "./workTypes";
 import type { WorkRecord } from "@/types";
 
-const record = (type: string, id: string): WorkRecord => ({ id, type, date: "2026-07-06", time: "09:00", project: "", tags: [], content: id, linkedTaskIds: [], createdAt: "", updatedAt: "" });
+const record = (type: string, id: string): WorkRecord => ({ id, type, date: "2026-07-06", time: "09:00", project: "", content: id, linkedTaskIds: [], createdAt: "", updatedAt: "" });
 
 describe("frequentWorkTypes", () => {
   it("按使用次数选出前 4 个，同次数保持管理顺序", () => {

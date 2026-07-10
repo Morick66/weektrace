@@ -1,15 +1,14 @@
-import { ArrowDown, ArrowUp, BriefcaseBusiness, FolderKanban, Pencil, Plus, Tags, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, BriefcaseBusiness, FolderKanban, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, EmptyState, Input, Modal } from "@/components/ui";
 import { normalizeTag } from "@/lib/tags";
 import { useRepositoryStore } from "@/store/useRepositoryStore";
 
-export type ManageMode = "projects" | "tags" | "types";
+export type ManageMode = "projects" | "types";
 
 const config = {
   projects: { title: "项目", description: "使用项目归类和聚合相关工作记录。", item: "项目", icon: FolderKanban },
-  tags: { title: "标签管理", description: "维护常用标签，并同步整理历史记录。", item: "标签", icon: Tags },
   types: { title: "工作类型", description: "维护记录类型及快速类型的显示顺序。", item: "工作类型", icon: BriefcaseBusiness },
 } as const;
 
@@ -21,15 +20,15 @@ export function ManagePage({ mode, embedded = false }: { mode: ManageMode; embed
   const data = useRepositoryStore((state) => state.data)!;
   const navigate = useNavigate();
   const definition = config[mode];
-  const items = mode === "projects" ? data.projects : mode === "tags" ? data.tags : data.types;
+  const items = mode === "projects" ? data.projects : data.types;
   const Icon = definition.icon;
-  const add = useRepositoryStore((state) => mode === "projects" ? state.addProject : mode === "tags" ? state.addTag : state.addWorkType);
-  const rename = useRepositoryStore((state) => mode === "projects" ? state.renameProject : mode === "tags" ? state.renameTag : state.renameWorkType);
-  const deleteItem = useRepositoryStore((state) => mode === "projects" ? state.deleteProject : mode === "tags" ? state.deleteTag : state.deleteWorkType);
+  const add = useRepositoryStore((state) => mode === "projects" ? state.addProject : state.addWorkType);
+  const rename = useRepositoryStore((state) => mode === "projects" ? state.renameProject : state.renameWorkType);
+  const deleteItem = useRepositoryStore((state) => mode === "projects" ? state.deleteProject : state.deleteWorkType);
   const moveWorkType = useRepositoryStore((state) => state.moveWorkType);
 
   function usageCount(item: string) {
-    return data.records.filter((record) => mode === "projects" ? record.project === item : mode === "tags" ? record.tags.includes(item) : record.type === item).length;
+    return data.records.filter((record) => mode === "projects" ? record.project === item : record.type === item).length;
   }
   function openEditor(editorMode: "add" | "rename", original?: string) {
     setEditor({ mode: editorMode, original }); setName(original ?? ""); setError("");
@@ -47,10 +46,10 @@ export function ManagePage({ mode, embedded = false }: { mode: ManageMode; embed
     deleteItem(deleting); setDeleting(null);
   }
   function openHistory(item: string) {
-    const key = mode === "projects" ? "project" : mode === "tags" ? "tag" : "type";
+    const key = mode === "projects" ? "project" : "type";
     navigate(`/history?${key}=${encodeURIComponent(item)}`);
   }
-  const deleteDescription = mode === "projects" ? "历史记录中的项目字段会被清空。" : mode === "tags" ? "该标签会从常用标签库和全部历史记录中彻底移除。" : "历史记录中使用该类型的记录会统一改为“其他”。";
+  const deleteDescription = mode === "projects" ? "历史记录中的项目字段会被清空。" : "历史记录中使用该类型的记录会统一改为“其他”。";
 
   return <div className={embedded ? "organization-panel" : "single-page"}><header className="page-heading"><div><h1>{definition.title}</h1><p>{definition.description}</p></div><Button onClick={() => openEditor("add")}><Plus data-icon="inline-start" />新建{definition.item}</Button></header>
     {items.length ? <div className="manage-list tag-manage-list">{items.map((item, index) => { const protectedType = mode === "types" && item === "其他"; return <article className="tag-manage-card" key={item}><button className="catalog-card-main" onClick={() => openHistory(item)}><span><Icon /></span><strong>{item}</strong><small>{usageCount(item)} 条记录{protectedType ? " · 系统兜底" : ""}</small></button><div className="manage-actions">{mode === "types" ? <><button type="button" className="icon-button" disabled={index === 0} aria-label={`上移工作类型 ${item}`} onClick={() => moveWorkType(item, -1)}><ArrowUp /></button><button type="button" className="icon-button" disabled={index === items.length - 1} aria-label={`下移工作类型 ${item}`} onClick={() => moveWorkType(item, 1)}><ArrowDown /></button></> : null}<button type="button" className="icon-button" disabled={protectedType} aria-label={`重命名${definition.item} ${item}`} onClick={() => openEditor("rename", item)}><Pencil /></button><button type="button" className="icon-button" disabled={protectedType} aria-label={`删除${definition.item} ${item}`} onClick={() => setDeleting(item)}><Trash2 /></button></div></article>; })}</div> : <EmptyState icon={<Icon />} title={`还没有${definition.item}`} description={`可以点击右上角新建${definition.item}，或在记录中使用后自动汇总到这里。`} />}

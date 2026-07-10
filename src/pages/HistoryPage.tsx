@@ -8,7 +8,7 @@ import { todayKey } from "@/lib/date";
 import { useRepositoryStore } from "@/store/useRepositoryStore";
 import type { WorkRecord } from "@/types";
 
-const queryKeys = ["q", "date", "from", "to", "type", "project", "tag", "task"] as const;
+const queryKeys = ["q", "date", "from", "to", "type", "project", "task"] as const;
 
 export function HistoryPage() {
   const [params, setParams] = useSearchParams();
@@ -19,7 +19,6 @@ export function HistoryPage() {
   const dateFilter = params.get("date") ?? "";
   const fromFilter = params.get("from") ?? "";
   const toFilter = params.get("to") ?? "";
-  const tagFilter = params.get("tag") ?? "";
   const projectFilter = params.get("project") ?? "";
   const typeFilter = params.get("type") ?? "";
   const taskFilter = params.get("task") ?? "";
@@ -36,16 +35,15 @@ export function HistoryPage() {
           if (fromFilter && record.date < fromFilter) return false;
           if (toFilter && record.date > toFilter) return false;
         }
-        if (tagFilter && !record.tags.includes(tagFilter)) return false;
         if (projectFilter && record.project !== projectFilter) return false;
         if (typeFilter && record.type !== typeFilter) return false;
         if (taskFilter && !record.linkedTaskIds.includes(taskFilter)) return false;
         if (!deferred) return true;
         const linkedTaskText = record.linkedTaskIds.map((id) => taskById.get(id)?.content ?? "").join(" ");
-        return [record.content, record.type, record.project, ...record.tags, linkedTaskText].join(" ").toLowerCase().includes(deferred);
+        return [record.content, record.type, record.project, linkedTaskText].join(" ").toLowerCase().includes(deferred);
       })
       .sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`)),
-    [data.records, dateFilter, deferred, fromFilter, projectFilter, tagFilter, taskById, taskFilter, toFilter, typeFilter],
+    [data.records, dateFilter, deferred, fromFilter, projectFilter, taskById, taskFilter, toFilter, typeFilter],
   );
 
   function updateParam(key: (typeof queryKeys)[number], value: string) {
@@ -75,7 +73,6 @@ export function HistoryPage() {
     dateRangeText,
     typeFilter ? `工作类型：${typeFilter}` : "",
     projectFilter ? `项目：${projectFilter}` : "",
-    tagFilter ? `标签：#${tagFilter}` : "",
     taskFilter ? `任务：${task?.content ?? taskFilter}` : "",
     query.trim() ? `关键词：${query.trim()}` : "",
   ].filter(Boolean);
@@ -92,7 +89,7 @@ export function HistoryPage() {
         <div className="history-filter-card">
           <label className="history-search">
             <Search />
-            <Input value={query} onChange={(event) => updateParam("q", event.target.value)} placeholder="搜索内容、类型、项目、标签或关联任务" />
+            <Input value={query} onChange={(event) => updateParam("q", event.target.value)} placeholder="搜索内容、类型、项目或关联任务" />
           </label>
 
           <div className="history-filter-grid">
@@ -100,7 +97,6 @@ export function HistoryPage() {
             <HistoryDateField label="结束日期" value={dateFilter ? "" : toFilter} onChange={(value) => updateParam("to", value)} />
             <label>工作类型<select className="input" value={typeFilter} onChange={(event) => updateParam("type", event.target.value)}><option value="">全部类型</option>{data.types.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
             <label>项目<select className="input" value={projectFilter} onChange={(event) => updateParam("project", event.target.value)}><option value="">全部项目</option>{data.projects.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-            <label>标签<select className="input" value={tagFilter} onChange={(event) => updateParam("tag", event.target.value)}><option value="">全部标签</option>{data.tags.map((item) => <option key={item} value={item}>#{item}</option>)}</select></label>
             <label>关联任务<select className="input" value={taskFilter} onChange={(event) => updateParam("task", event.target.value)}><option value="">全部任务</option>{data.tasks.map((item) => <option key={item.id} value={item.id}>{item.content}</option>)}</select></label>
           </div>
 
@@ -108,7 +104,6 @@ export function HistoryPage() {
             <div className="history-filter-chips">
               {dateFilter ? <span>单日：{dateFilter}</span> : null}
               {!dateFilter && (fromFilter || toFilter) ? <span>范围：{fromFilter || "最早"} — {toFilter || "今天"}</span> : null}
-              {tagFilter ? <span>#{tagFilter}</span> : null}
               {projectFilter ? <span>{projectFilter}</span> : null}
               {typeFilter ? <span>{typeFilter}</span> : null}
               {taskFilter ? <span>{task?.content ?? taskFilter}</span> : null}

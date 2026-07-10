@@ -24,7 +24,6 @@ export interface WorkRecord {
   time: string;
   type: string;
   project: string;
-  tags: string[];
   content: string;
   linkedTaskIds: string[];
   createdAt: string;
@@ -55,14 +54,13 @@ export interface Summary {
 }
 
 export interface RepositoryData {
-  schemaVersion: 1;
+  schemaVersion: 2;
   repositoryId: string;
   name: string;
   records: WorkRecord[];
   tasks: PeriodTask[];
   summaries: Summary[];
   types: string[];
-  tags: string[];
   projects: string[];
   preferences: AppPreferences;
 }

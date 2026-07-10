@@ -3,7 +3,7 @@ import { generateSummary, parseSummary, summaryToMarkdown, summaryToPlainText } 
 import type { PeriodTask, WorkRecord } from "@/types";
 
 const record: WorkRecord = {
-  id: "record-1", date: "2026-07-06", time: "09:30", type: "问题处理", project: "重点项目", tags: [],
+  id: "record-1", date: "2026-07-06", time: "09:30", type: "问题处理", project: "重点项目",
   content: "处理流程异常。", linkedTaskIds: ["task-1"], createdAt: "2026-07-06T09:30:00+08:00", updatedAt: "2026-07-06T09:30:00+08:00",
 };
 const task: PeriodTask = {

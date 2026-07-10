@@ -1,11 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
-import type { AppPreferences, RepositoryData } from "@/types";
+import type { AppPreferences, PeriodTask, RepositoryData, Summary, WorkRecord } from "@/types";
 
 const WEB_KEY = "zhouji:web-repository";
 
 export const defaultTypes = ["执行推进", "问题处理", "沟通协作", "资料学习", "结果输出", "方法沉淀", "其他"];
-export const defaultTags = ["重要结论", "待跟进", "问题记录", "可沉淀"];
 export const defaultPreferences: AppPreferences = {
   accentColor: "blue",
   themeMode: "system",
@@ -21,11 +20,11 @@ export const defaultPreferences: AppPreferences = {
 export function normalizeRepository(data: RepositoryData): RepositoryData {
   return {
     ...data,
+    schemaVersion: 2,
     records: data.records ?? [],
     tasks: data.tasks ?? [],
     summaries: data.summaries ?? [],
     types: data.types?.length ? data.types : defaultTypes,
-    tags: data.tags ?? defaultTags,
     projects: data.projects ?? [],
     preferences: { ...defaultPreferences, ...(data as Partial<RepositoryData>).preferences },
   };
@@ -37,14 +36,13 @@ export function isTauri() {
 
 export function createEmptyRepository(name: string): RepositoryData {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     repositoryId: crypto.randomUUID(),
     name,
     records: [],
     tasks: [],
     summaries: [],
     types: defaultTypes,
-    tags: defaultTags,
     projects: [],
     preferences: defaultPreferences,
   };
@@ -82,10 +80,38 @@ export async function initializeRepository(path: string, name: string): Promise<
   return data;
 }
 
-export async function saveRepository(path: string, data: RepositoryData) {
+function webSave(data: RepositoryData) {
+  localStorage.setItem(WEB_KEY, JSON.stringify(data));
+}
+
+export async function saveRepositoryConfig(path: string, data: RepositoryData) {
   if (isTauri()) {
-    await invoke("save_repository", { path, data });
+    await invoke("save_repository_config", { path, data });
     return;
   }
-  localStorage.setItem(WEB_KEY, JSON.stringify(data));
+  webSave(data);
+}
+
+export async function saveRecordMonth(path: string, month: string, records: WorkRecord[], data: RepositoryData) {
+  if (isTauri()) {
+    await invoke("save_record_month", { path, month, records });
+    return;
+  }
+  webSave(data);
+}
+
+export async function saveTasks(path: string, tasks: PeriodTask[], data: RepositoryData) {
+  if (isTauri()) {
+    await invoke("save_tasks", { path, tasks });
+    return;
+  }
+  webSave(data);
+}
+
+export async function saveSummaryFile(path: string, summary: Summary, data: RepositoryData) {
+  if (isTauri()) {
+    await invoke("save_summary", { path, summary });
+    return;
+  }
+  webSave(data);
 }

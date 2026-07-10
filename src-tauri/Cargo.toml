@@ -1,6 +1,6 @@
 [package]
 name = "zhouji"
-version = "0.2.1"
+version = "0.3.0"
 description = "本地优先的工作日志与周期总结工具"
 authors = ["Morick"]
 edition = "2021"

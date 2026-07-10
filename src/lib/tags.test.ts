@@ -6,11 +6,11 @@ import { defaultPreferences } from "./repository";
 import type { RepositoryData, WorkRecord } from "@/types";
 
 const baseRecord: WorkRecord = {
-  id: "record-1", date: "2026-07-06", time: "10:00", type: "问题处理", project: "重点项目", tags: ["问题记录", "复盘"], content: "测试记录", linkedTaskIds: [], createdAt: "", updatedAt: "",
+  id: "record-1", date: "2026-07-06", time: "10:00", type: "问题处理", project: "重点项目", content: "测试记录", linkedTaskIds: [], createdAt: "", updatedAt: "",
 };
 
 function repository(): RepositoryData {
-  return { schemaVersion: 1, repositoryId: "repo-1", name: "测试仓库", records: [baseRecord], tasks: [], summaries: [], types: ["问题处理", "其他"], tags: ["问题记录", "复盘"], projects: ["重点项目"], preferences: defaultPreferences };
+  return { schemaVersion: 2, repositoryId: "repo-1", name: "测试仓库", records: [baseRecord], tasks: [], summaries: [], types: ["问题处理", "其他"], projects: ["重点项目"], preferences: defaultPreferences };
 }
 
 describe("tag helpers", () => {
@@ -64,44 +64,8 @@ describe("repository restore state", () => {
     await useRepositoryStore.getState().openRepository("web-demo");
     expect(useRepositoryStore.getState().lastRepositoryPath).toBe("web-demo");
     expect(useRepositoryStore.getState().recentRepositories[0]?.path).toBe("web-demo");
-    useRepositoryStore.getState().closeRepository();
+    await useRepositoryStore.getState().closeRepository();
     expect(useRepositoryStore.getState().lastRepositoryPath).toBeNull();
     expect(useRepositoryStore.getState().skipAutoOpen).toBe(true);
-  });
-});
-
-describe("tag store actions", () => {
-  beforeEach(() => useRepositoryStore.setState({ repositoryPath: null, data: repository() }));
-
-  it("记录中的新标签自动登记到标签库", () => {
-    useRepositoryStore.getState().addRecord({ ...baseRecord, id: "record-2", tags: ["新标签", "新标签"] });
-    expect(useRepositoryStore.getState().data?.tags).toContain("新标签");
-    expect(useRepositoryStore.getState().data?.records[0].tags).toEqual(["新标签"]);
-  });
-
-  it("拒绝空标签和重复标签", () => {
-    expect(useRepositoryStore.getState().addTag("   ")).toBe(false);
-    expect(useRepositoryStore.getState().addTag(" 复盘 ")).toBe(false);
-    expect(useRepositoryStore.getState().addTag("新标签")).toBe(true);
-  });
-
-  it("重命名同步历史记录并在冲突时合并", () => {
-    expect(useRepositoryStore.getState().renameTag("复盘", "问题记录")).toBe(true);
-    expect(useRepositoryStore.getState().data?.tags).toEqual(["问题记录"]);
-    expect(useRepositoryStore.getState().data?.records[0].tags).toEqual(["问题记录"]);
-  });
-
-  it("删除标签会同步清理标签库和历史记录", () => {
-    useRepositoryStore.getState().deleteTag("复盘");
-    expect(useRepositoryStore.getState().data?.tags).not.toContain("复盘");
-    expect(useRepositoryStore.getState().data?.records[0].tags).not.toContain("复盘");
-  });
-
-  it("批量维护会同步清理历史记录", () => {
-    useRepositoryStore.getState().replaceTags(["问题记录", "新增标签", "新增标签"]);
-    expect(useRepositoryStore.getState().data?.tags).toEqual(["问题记录", "新增标签"]);
-    expect(useRepositoryStore.getState().data?.records[0].tags).not.toContain("复盘");
-    useRepositoryStore.getState().replaceTags(["问题记录"]);
-    expect(useRepositoryStore.getState().data?.records[0].tags).toEqual(["问题记录"]);
   });
 });

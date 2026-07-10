@@ -90,7 +90,7 @@ function AppearanceSettings({ preferences, onChange }: { preferences: AppPrefere
       </section>
 
       <section className="settings-card">
-        <header><Palette /><div><h2>主题色</h2><p>选择一个主色，导航、按钮和常用标签会跟着变化。</p></div></header>
+        <header><Palette /><div><h2>主题色</h2><p>选择一个主色，导航、按钮和常用元素会跟着变化。</p></div></header>
         <div className="accent-grid" role="radiogroup" aria-label="主题色">
           {accentOptions.map((option) => (
             <button type="button" key={option.value} className={`accent-option accent-option--${option.value} ${preferences.accentColor === option.value ? "active" : ""}`} onClick={() => onChange({ accentColor: option.value })} role="radio" aria-checked={preferences.accentColor === option.value}>
@@ -119,9 +119,9 @@ function RecordSettings({ preferences, onChange }: { preferences: AppPreferences
       <section className="settings-card">
         <header><SlidersHorizontal /><div><h2>添加记录</h2><p>控制记录输入框默认呈现多少辅助信息。</p></div></header>
         <div className="settings-switch-list">
-          <SettingSwitch title="添加记录时默认展开更多字段" description="适合经常手动选择项目、标签和关联任务的时候。" checked={preferences.defaultAdvancedFields} onChange={(checked) => onChange({ defaultAdvancedFields: checked })} />
-          <SettingSwitch title="显示快速类型按钮" description="关闭后输入区更清爽，仍可用 @ 设置工作类型。" checked={preferences.showQuickTypes} onChange={(checked) => onChange({ showQuickTypes: checked })} />
-          <SettingSwitch title="输入 @ / ~ / # 时显示候选下拉" description="关闭后仍可用快捷文本，保存时照样解析属性。" checked={preferences.shortcutSuggestions} onChange={(checked) => onChange({ shortcutSuggestions: checked })} />
+          <SettingSwitch title="添加记录时默认展开更多字段" description="适合经常手动选择项目和关联任务的时候。" checked={preferences.defaultAdvancedFields} onChange={(checked) => onChange({ defaultAdvancedFields: checked })} />
+          <SettingSwitch title="显示快速类型按钮" description="关闭后输入区更清爽，仍可用 # 设置工作类型。" checked={preferences.showQuickTypes} onChange={(checked) => onChange({ showQuickTypes: checked })} />
+          <SettingSwitch title="输入 # / ~ / @ 时显示候选下拉" description="关闭后仍可用 # 和 ~ 快捷文本；任务需在更多字段中关联。" checked={preferences.shortcutSuggestions} onChange={(checked) => onChange({ shortcutSuggestions: checked })} />
         </div>
       </section>
     </>
@@ -154,7 +154,7 @@ function PrivacySettings() {
   return (
     <section className="settings-card security">
       <header><ShieldCheck /><div><h2>数据与隐私</h2><p>无需账号，不上传云端，不自动同步。</p></div></header>
-      <ul><li>应用卸载不会删除仓库</li><li>浏览器预览模式仅使用本地浏览器存储</li><li>Tauri 桌面模式写入仓库内的可读 JSON 文件</li><li>新增偏好保存在当前仓库数据中，跟随仓库一起迁移</li></ul>
+      <ul><li>应用卸载不会删除仓库</li><li>浏览器预览模式仅使用本地浏览器存储</li><li>Tauri 桌面模式直接写入仓库根目录中的可读 JSON 文件</li><li>记录按月份拆分，任务、总结和仓库设置分别保存</li></ul>
     </section>
   );
 }
